@@ -146,6 +146,9 @@ class ToontownAIRepository(ToontownInternalRepository):
         Creates "local" (non-distributed) objects.
         """
 
+        # Create our suit invasion manager...
+        self.suitInvasionManager = SuitInvasionManagerAI(self)
+
         # Create our holiday manager...
         self.holidayManager = HolidayManagerAI(self)
 
@@ -154,9 +157,6 @@ class ToontownAIRepository(ToontownInternalRepository):
 
         # Create our pet manager...
         self.petMgr = PetManagerAI(self)
-
-        # Create our suit invasion manager...
-        self.suitInvasionManager = SuitInvasionManagerAI(self)
 
         # Create our zone allocator...
         self.zoneAllocator = UniqueIdAllocator(ToontownGlobals.DynamicZonesBegin, ToontownGlobals.DynamicZonesEnd)

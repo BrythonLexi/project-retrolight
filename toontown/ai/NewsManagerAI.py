@@ -1,3 +1,5 @@
+from otp.ai.AIBaseGlobal import *
+from pandac.PandaModules import *
 from direct.directnotify import DirectNotifyGlobal
 from direct.distributed.DistributedObjectAI import DistributedObjectAI
 from toontown.toonbase import ToontownGlobals
@@ -60,6 +62,7 @@ class NewsManagerAI(DistributedObjectAI):
         self.sendUpdate("sendSystemMessage", [message, style])
 
     def d_setHolidayIdList(self, holidayIdList):
+        print(holidayIdList)
         self.sendUpdate("setHolidayIdList", [holidayIdList])
 
     def bingoWin(self, zoneId):

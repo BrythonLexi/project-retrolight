@@ -304,8 +304,8 @@ class BingoManagerAI(object):
             self.createPondBingoMgrAI(hood)
 
         # Create DPBMAI for every pond in every active estate.
-        for estateAI in self.air.estateMgr.estate.values():
-            self.createPondBingoMgrAI(estateAI)
+        # for estateAI in self.air.estateMgr.estate.values():
+        #     self.createPondBingoMgrAI(estateAI)
 
     ############################################################
     # Method:  addDistObj
@@ -394,7 +394,7 @@ class BingoManagerAI(object):
     # Output: None
     ############################################################  
     def removePondBingoMgrAI(self, doId):
-        if self.doId2do.has_key(doId):
+        if doId in self.doId2do.keys():
             zoneId = self.doId2do[doId].zoneId
             self.notify.info('removePondBingoMgrAI: Removing PondBingoMgrAI %s' %(zoneId))
             hood = self.__hoodToUse(zoneId)
@@ -414,7 +414,7 @@ class BingoManagerAI(object):
     ############################################################
     def setAvCatchForPondMgr(self, avId, zoneId, catch):
         self.notify.info('setAvCatchForPondMgr: zoneId %s' %(zoneId))
-        if self.zoneId2do.has_key(zoneId):
+        if zoneId in self.zoneId2do.keys():
             self.zoneId2do[zoneId].setAvCatch(avId, catch)
         else:
             self.notify.info('setAvCatchForPondMgr Failed: zoneId %s' %(zoneId))

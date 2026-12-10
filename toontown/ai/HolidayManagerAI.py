@@ -70,13 +70,13 @@ OCTOBER = 10
 NOVEMBER = 11
 DECEMBER = 12
 
-MONDAY = 1
-TUESDAY = 2
-WEDNESDAY = 3
-THURSDAY = 4
-FRIDAY = 5
-SATURDAY = 6
-SUNDAY = 7
+MONDAY = 0
+TUESDAY = 1
+WEDNESDAY = 2
+THURSDAY = 3
+FRIDAY = 4
+SATURDAY = 5
+SUNDAY = 6
 
 OncelyMultipleStartHolidays = (ToontownGlobals.COLD_CALLER_INVASION,
                                ToontownGlobals.BEAN_COUNTER_INVASION,
@@ -523,32 +523,32 @@ class HolidayManagerAI:
         displayOnCalendar = True,
         ),
 
-#        ToontownGlobals.SKELECOG_INVASION: HolidayInfo_Yearly(
-#        HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
-#        [(APRIL, 15, 10, 0, 0),        # 10am-3pm PST, 1pm-6pm EST
-#          (APRIL, 15, 15, 0, 0),
+       ToontownGlobals.SKELECOG_INVASION: HolidayInfo_Yearly(
+       HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
+       [(APRIL, 15, 10, 0, 0),        # 10am-3pm PST, 1pm-6pm EST
+         (APRIL, 15, 15, 0, 0),
 
-#          (APRIL, 15, 18, 0, 0),       # 6pm-11pm PST, 9pm-2am EST
-#          (APRIL, 15, 23, 0, 0)],
-#        displayOnCalendar = True,
-#        ),
+         (APRIL, 15, 18, 0, 0),       # 6pm-11pm PST, 9pm-2am EST
+         (APRIL, 15, 23, 0, 0)],
+       displayOnCalendar = True,
+       ),
 
-#        ToontownGlobals.MR_HOLLYWOOD_INVASION: HolidayInfo_Yearly(
-#        HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
-#        [(MAY, 24, 0, 0, 1),
-#          (MAY, 24, 8, 59, 59),
-#          (MAY, 24, 15, 0, 1),
-#          (MAY, 24, 23, 59, 59),
+       ToontownGlobals.MR_HOLLYWOOD_INVASION: HolidayInfo_Yearly(
+       HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
+       [(MAY, 24, 0, 0, 1),
+         (MAY, 24, 8, 59, 59),
+         (MAY, 24, 15, 0, 1),
+         (MAY, 24, 23, 59, 59),
 
-#          (MAY, 25, 6, 0, 1),
-#          (MAY, 25, 14, 59, 59),
-#          (MAY, 25, 21, 0, 1),
-#          (MAY, 26, 5, 59, 59),
+         (MAY, 25, 6, 0, 1),
+         (MAY, 25, 14, 59, 59),
+         (MAY, 25, 21, 0, 1),
+         (MAY, 26, 5, 59, 59),
 
-#          (MAY, 26, 12, 0, 1),
-#          (MAY, 26, 20, 59, 59)],
-#        displayOnCalendar = True,
-#        ),
+         (MAY, 26, 12, 0, 1),
+         (MAY, 26, 20, 59, 59)],
+       displayOnCalendar = True,
+       ),
 
         ToontownGlobals.HALLOWEEN: HolidayInfo_Yearly(
         HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
@@ -1542,11 +1542,11 @@ class HolidayManagerAI:
         displayOnCalendar = False,
         ),
 
-        #ToontownGlobals.TRICK_OR_TREAT: HolidayInfo_Yearly(
-        #TrickOrTreatMgrAI.TrickOrTreatMgrAI,
-        #[ (OCTOBER, 27, 7, 0, 1),
+        # ToontownGlobals.TRICK_OR_TREAT: HolidayInfo_Yearly(
+        # TrickOrTreatMgrAI.TrickOrTreatMgrAI,
+        # [ (OCTOBER, 27, 7, 0, 1),
         #  (OCTOBER, 30, 14, 59, 59) ]
-        #),
+        # ),
 
         ToontownGlobals.FISH_BINGO_NIGHT: HolidayInfo_Weekly(
         BingoNightHolidayAI.BingoNightHolidayAI,
@@ -1910,7 +1910,7 @@ class HolidayManagerAI:
             self.currentHolidays[holidayId] = None
 
         # Update the news manager, which in turn updates all the clients
-        self.updateNewsManager(self.currentHolidays.keys())
+        self.updateNewsManager(list(self.currentHolidays.keys()))
 
         # Spawn a do later for the end of the holiday
         currentTime = time.time()
@@ -1948,7 +1948,7 @@ class HolidayManagerAI:
         self.air.writeServerEvent('holiday', holidayId, 'end')
         holidayInfo = self.holidays[holidayId]
 
-        if self.currentHolidays.has_key(holidayId):
+        if holidayId in self.currentHolidays.keys():
             # Note - if the holiday does not define a class,
             # the None object will be stored here
             holidayObj = self.currentHolidays[holidayId]
@@ -1964,7 +1964,7 @@ class HolidayManagerAI:
 
         # Update the news manager, which in turn updates all the clients
         # Send the negative of the holiday ID signifying the end of the holiday
-        self.updateNewsManager(self.currentHolidays.keys())
+        self.updateNewsManager(list(self.currentHolidays.keys()))
 
         # Start the same holiday for the next time
         currentTime = time.time()
@@ -2014,7 +2014,7 @@ class HolidayManagerAI:
         self.notify.info("delayedEnd: %s" % holidayId)
         holidayInfo = self.holidays[holidayId]
 
-        if self.currentHolidays.has_key(holidayId):
+        if holidayId in self.currentHolidays.keys():
             # Note - if the holiday does not define a class,
             # the None object will be stored here
             holidayObj = self.currentHolidays[holidayId]
@@ -2026,7 +2026,7 @@ class HolidayManagerAI:
 
         # Update the news manager, which in turn updates all the clients
         # Send the negative of the holiday ID signifying the end of the holiday
-        self.updateNewsManager(self.currentHolidays.keys())
+        self.updateNewsManager(list(self.currentHolidays.keys()))
 
         # Start the same holiday for the next time
         currentTime = time.time()
