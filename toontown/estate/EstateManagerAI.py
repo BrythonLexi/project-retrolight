@@ -96,7 +96,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
                 self.notify.debug("we aren't teleporting to the same estate")
 
             goingHome = 0
-            if not self.estateZone.has_key(ownerId):
+            if ownerId not in self.estateZone.keys():
                 # The person we are visiting is not in this shard
                 # (or for some reason is not really in his estate)
                 self.notify.warning("Can't go to friends house if he is not there")
@@ -359,7 +359,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
         self.notify.debug(str)
 
     def clearEstateZone(self, index):
-        assert self.estateZone.has_key(index)
+        assert index in self.estateZone.keys()
 
         #print some debug info
         frame = sys._getframe(1)
@@ -397,7 +397,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
             self.account2avId[name] = ownerId
 
             #if self.estateZone.has_key(prevAvId):
-            if self.toBeDeleted.has_key(prevAvId):
+            if prevAvId in self.toBeDeleted.keys():
                 self.setEstateZone(ownerId, self.toBeDeleted[prevAvId])
                 del self.toBeDeleted[prevAvId]
             return 1
@@ -422,7 +422,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
         # there is a chance that the owner will already have left (by
         # closing the window).  We need to handle that gracefully.
 
-        if not self.estateZone.has_key(ownerId):
+        if ownerId not in self.estateZone.keys():
             self.notify.warning("Estate info was requested, but the owner left before it could be recived: %d" % estateId)
             return
         elif not avId in self.air.doId2do:
@@ -430,8 +430,8 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
             return
 
         # create the DistributedEstateAI object for this avId
-        if self.estateZone.has_key(avId):
-            if self.air.doId2do.has_key(estateId):
+        if avId in self.estateZone.keys():
+            if estateId in self.air.doId2do.keys():
                 self.notify.warning("Already have distobj %s, not generating again" % (estateId))
             else:
                 self.notify.info('start estate %s init, owner=%s, frame=%s' %
@@ -461,7 +461,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
                 # DistributedHouse objects get deleted from the stateserver.
                 self.house[avId] = [None] * numHouses
                 for i in range(numHouses):
-                    if self.air.doId2do.has_key(houseId[i]):
+                    if houseId[i] in self.air.doId2do.keys():
                         self.notify.warning("doId of house %s conflicts with a %s!" % (houseId[i], self.air.doId2do[houseId[i]].__class__.__name__))
 
                     else:
@@ -574,7 +574,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
                 self.notify.debug("__exitEstate: av %d doesn't own estate" % avId)
                 # avId doesn't own this estate, just remove references to avId
                 # from the data structures
-                if self.estateZone.has_key(avId):
+                if avId in self.estateZone.keys():
                     self.clearEstateZone(avId)
                 try:
                     self.refCount[avZone[0]].remove(avId)
@@ -584,7 +584,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
             self.notify.debug("__exitEstate can't find zone for %d" % avId)
 
         # stop the healing
-        if self.air.doId2do.has_key(avId):
+        if avId in self.air.doId2do.keys():
             # Find the avatar
             av = self.air.doId2do[avId]
             # Stop healing them
@@ -628,7 +628,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
         avZone = self.toBeDeleted.get(avId)
         if avZone:
             if avZone[2] != "":
-                if self.account2avId.has_key(avZone[2]):
+                if avZone[2] in self.account2avId.keys():
                     self.notify.debug( "removing %s from account2avId" % avZone[2])
                     del self.account2avId[avZone[2]]
             del self.toBeDeleted[avId]
@@ -641,7 +641,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
         self.ignore(self.air.getAvatarExitEvent(avId))
 
         # refcount should be empty, just delete
-        if self.refCount.has_key(zoneId):
+        if zoneId in self.refCount.keys():
             del self.refCount[zoneId]
 
         return Task.done
@@ -659,7 +659,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
         self.notify.debug("__deleteEstate(avId=%s)" % avId)
 
         # delete from state server
-        if self.estate.has_key(avId):
+        if avId in self.estate.keys():
             if self.estate[avId] != None:
                 self.estate[avId].destroyEstateData()
                 self.notify.debug('DistEstate requestDelete, doId=%s' %
@@ -706,7 +706,7 @@ class EstateManagerAI(DistributedObjectAI.DistributedObjectAI):
     def __bootAv(self, avId, zoneId, ownerId, retCode=1):
         messenger.send("bootAvFromEstate-"+str(avId))
         self.sendUpdateToAvatarId(avId, "sendAvToPlayground", [avId, retCode])
-        if self.toBeDeleted.has_key(avId):
+        if avId in self.toBeDeleted.keys():
             del self.toBeDeleted[avId]
         try:
             self.refCount[zoneId].remove(avId)

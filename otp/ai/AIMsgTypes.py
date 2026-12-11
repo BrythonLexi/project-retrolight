@@ -77,6 +77,7 @@ if not __debug__ or __execWarnings__:
     printStack()
 for name, value in list(AIMsgName2Id.items()):
     exec('%s = %s' % (name, value))
+    print(f'{name} = {value}')
 
 del name
 del value
