@@ -153,7 +153,7 @@ class BingoCardGui(DirectFrame):
             self.cellGuiList[index].generateLogo()
             if index == cardSize / 2:
                 self.cellGuiList[index].generateMarkedLogo()
-            elif self.game.getGameState() & 1 << index:
+            elif self.game.getGameState() & (1 << int(index)):
                 self.cellGuiList[index].disable()
 
     def disableCard(self):
@@ -210,7 +210,7 @@ class BingoCardGui(DirectFrame):
             self.notify.debug('Square found!  Cell disabled: %s' % id)
             self.stopCellBlinking()
             self.cellGuiList[id].disable()
-            self.game.setGameState(self.game.getGameState() | 1 << id)
+            self.game.setGameState(self.game.getGameState() | (1 << int(id)))
             if self.game.checkForBingo():
                 return BG.WIN
             return BG.UPDATE
