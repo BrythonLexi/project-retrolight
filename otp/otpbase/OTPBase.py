@@ -176,7 +176,7 @@ class OTPBase(ShowBase):
         return task.cont
 
     def getShardPopLimits(self):
-        return (300, 600, 1200)
+        return (1, 5, 10)
 
     def setLocationCode(self, locationCode):
         if locationCode != self.locationCode:
