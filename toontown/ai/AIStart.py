@@ -8,12 +8,17 @@ parser.add_argument('--base-channel', help='The base channel that the server wil
 parser.add_argument('--max-channels', help='The number of channels that the server will be able to use.')
 parser.add_argument('--stateserver', help='The control channel of this AI\'s designated State Server.')
 parser.add_argument('--district-name', help='The name of the district on this AI server.')
+# parser.add_argument('--safe-district', help='Can the server have invasions.')
 parser.add_argument('--messagedirector-ip',
                     help='The IP address of the Message Director that this AI will connect to.')
 parser.add_argument('--eventlogger-ip', help='The IP address of the Astron Event Logger that this AI will log to.')
 parser.add_argument('config', nargs='*', default=['etc/Configrc.prc'],
                     help='PRC file(s) that will be loaded on this AI instance.')
 args = parser.parse_args()
+
+### TODO: For whatever God forsaken reason, trying to add_argument a --safe-district tag to the parser JUST DOES NOT WORK FOR WHATEVER FUCKING REASON
+### If any of you know how to tell parser to not treat --safe-district as some bespoke bullshit, please tell me in the name of the Gods
+### - thya Kuester-Smith 2026-12-12 @ 18:55 EST
 
 for prc in args.config:
     loadPrcFile(prc)
@@ -27,6 +32,8 @@ if args.stateserver:
     localConfig += 'air-stateserver %s\n' % args.stateserver
 if args.district_name:
     localConfig += 'district-name %s\n' % args.district_name
+# if args.safe_district:
+#     localConfig += 'safe-district %s\n' % args.safe_district
 if args.messagedirector_ip:
     localConfig += 'air-connect %s\n' % args.messagedirector_ip
 if args.eventlogger_ip:

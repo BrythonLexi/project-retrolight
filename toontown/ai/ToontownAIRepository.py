@@ -60,9 +60,18 @@ import os
 class ToontownAIRepository(ToontownInternalRepository):
     notify = DirectNotifyGlobal.directNotify.newCategory('ToontownAIRepository')
 
-    def __init__(self, baseChannel, serverId, districtName):
+    def __init__(self, baseChannel, serverId, districtName, safeDistrict = False):
         ToontownInternalRepository.__init__(self, baseChannel, serverId, dcSuffix='AI')
         self.districtName = districtName
+
+        self.safeDistrict = safeDistrict
+
+        # TODO: This is a bodge to hard-code something not working in AIStart.py
+        # Please fix it if you can.
+        # thya Kuester-Smith, 2026-12-23 @ 18:57 EST
+        if self.districtName == "Thya River":
+            self.safeDistrict = True
+
         self.doLiveUpdates = config.GetBool('want-live-updates', True)
         self.wantCogdominiums = config.GetBool('want-cogdominiums', False)
         self.useAllMinigames = config.GetBool('want-all-minigames', True)
