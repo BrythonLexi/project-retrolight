@@ -9,6 +9,7 @@ parser.add_argument('--max-channels', help='The number of channels that the serv
 parser.add_argument('--stateserver', help='The control channel of this AI\'s designated State Server.')
 parser.add_argument('--district-name', help='The name of the district on this AI server.')
 parser.add_argument('--safe')
+parser.add_argument('--esafe')
 parser.add_argument('--messagedirector-ip',
                     help='The IP address of the Message Director that this AI will connect to.')
 parser.add_argument('--eventlogger-ip', help='The IP address of the Astron Event Logger that this AI will log to.')
@@ -34,6 +35,8 @@ if args.district_name:
     localConfig += 'district-name %s\n' % args.district_name
 if args.safe:
     localConfig += 'safe %s\n' % args.safe
+if args.esafe:
+    localConfig += 'esafe %s\n' % args.esafe
 if args.messagedirector_ip:
     localConfig += 'air-connect %s\n' % args.messagedirector_ip
 if args.eventlogger_ip:
@@ -51,7 +54,7 @@ from otp.ai.AIBaseGlobal import *
 from toontown.ai.ToontownAIRepository import ToontownAIRepository
 from toontown.toonbase import TTLocalizer
 
-simbase.air = ToontownAIRepository(ConfigVariableInt('air-base-channel', 401000000).value, ConfigVariableInt('air-stateserver', 4002).value, ConfigVariableString('district-name', TTLocalizer.AIStartDefaultDistrict).value, ConfigVariableInt('safe', 0).value)
+simbase.air = ToontownAIRepository(ConfigVariableInt('air-base-channel', 401000000).value, ConfigVariableInt('air-stateserver', 4002).value, ConfigVariableString('district-name', TTLocalizer.AIStartDefaultDistrict).value, ConfigVariableInt('safe', 0).value, ConfigVariableInt('esafe', 0).value)
 
 host = ConfigVariableString('air-connect', '127.0.0.1:7199').value
 port = 7199

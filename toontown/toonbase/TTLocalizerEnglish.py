@@ -9222,6 +9222,8 @@ VineGameTitle = 'Jungle Vines'
 VineGameInstructions = 'Get to the rightmost vine in time. Press Up or Down to climb the vine.  Press Left or Right to change facing and jump.  The lower you are on the vine, the faster you jump off.  Collect the bananas if you can, but avoid the bats and spiders.'
 ValentinesDayStart = "Happy ValenToon's Day!"
 ValentinesDayEnd = "That's all for ValenToon's Day!"
+ThyaKreyAnniversaryStart =  "Happy Anniversary thya and Krey!"
+ThyaKreyAnniversaryEnd = "Hope you had a great Anniversary thya and Krey!"
 GolfCourseNames = {0: 'Walk In The Par',
  1: 'Hole Some Fun',
  2: 'The Hole Kit And Caboodle'}
@@ -9691,7 +9693,8 @@ HolidayNamesInCalendar = {1: ('Summer Fireworks', 'Celebrate Summer with a firew
  98: ('Double Bean Days - Fishing', ''),
  99: ('Jellybean Week', 'Celebrate Jellybean Week with double Jellybean rewards!'),
  101: ("Top Toons New Year's Day Marathon", "Chances to win every hour! See the What's New Blog for details!"),
- 105: ('Toons go GREEN!', 'Toons make a green scene at Green Bean Jeans on Oak Street in Daisy Gardens!')}
+ 105: ('Toons go GREEN!', 'Toons make a green scene at Green Bean Jeans on Oak Street in Daisy Gardens!'),
+ 123: ("thya Krey Anniversary", "It's the the day Krey and thya got together!")}
 UnknownHoliday = 'Unknown Holiday %d'
 HolidayFormat = '%b %d '
 TimeZone = 'America/New_York'

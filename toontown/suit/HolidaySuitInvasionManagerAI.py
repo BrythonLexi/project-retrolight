@@ -10,7 +10,7 @@ class HolidaySuitInvasionManagerAI(HolidayBaseAI.HolidayBaseAI):
     def __init__(self, air, holidayId):
         HolidayBaseAI.HolidayBaseAI.__init__(self, air, holidayId)
 
-    def start(self):
+    def start(self, districtName=None):
         # Stop any current invasion that might be happening by chance
         if self.air.suitInvasionManager.getInvading():
             self.notify.info("Stopping current invasion to make room for holiday %s" %
@@ -269,7 +269,20 @@ class HolidaySuitInvasionManagerAI(HolidayBaseAI.HolidayBaseAI):
             cogType = 'tbc'
             # Max the number so they will not run out
             numCogs = 1000000000
-            skeleton = 0  
+            skeleton = 0
+
+        elif (self.holidayId == ToontownGlobals.THYA_KREY_ANNIVERSARY_INVASION):
+            if self.air.districtName in ["Thya River", "Krey Canyon"]:
+                self.notify.info("This is Thya River or Krey Canyon, so the invasion should start")
+                # short change
+                cogType = 'sc'
+                # Max the number so they will not run out
+                numCogs = 1000000000
+                skeleton = 0
+            else:
+                self.notify.info("This is a event safe district, so the invasion hasn't started")
+                return 0
+
         else:
             self.notify.warning("Unrecognized holidayId: %s" % (self.holidayId))
             return 0

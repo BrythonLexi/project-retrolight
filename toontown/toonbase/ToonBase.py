@@ -305,7 +305,7 @@ class ToonBase(OTPBase.OTPBase):
             gameServer = launcherServer
             self.notify.info('Using gameServer from launcher: %s ' % gameServer)
         else:
-            gameServer = '100.71.212.95'
+            gameServer = '127.0.0.1'
         serverPort = ConfigVariableInt('server-port', 7198).value
         serverList = []
         for name in gameServer.split(';'):

@@ -45,6 +45,7 @@ from toontown.ai import TrashcanZeroHolidayAI
 from toontown.ai import HydrantBuffHolidayAI
 from toontown.ai import MailboxBuffHolidayAI
 from toontown.ai import TrashcanBuffHolidayAI
+from toontown.ai import ThyaKreyAnniversary
 from toontown.ai import ValentinesDayMgrAI
 from toontown.ai import SillyMeterHolidayAI
 #################################################################
@@ -484,7 +485,15 @@ OriginalHolidays = {
                                           datetime.datetime( 2031, JUNE,  11,   3,  0), ], #forever, impressive if we hit this!
       'phaseDates': [datetime.datetime( 2010, JUNE,  18,  00,  1),], # they're actually helping now 
     },
-    
+
+    ToontownGlobals.THYA_KREY_ANNIVERSARY:
+    { 'startAndEndPairs':
+        [
+        datetime.datetime(2026, AUGUST, 18, 0, 1),
+        datetime.datetime(2026, AUGUST, 18, 23, 59),
+        ],
+
+    },
 }
 
 AdjustedHolidays = {}
@@ -589,7 +598,19 @@ class HolidayManagerAI:
          ],
         displayOnCalendar = True,
         ),
-        
+
+        ToontownGlobals.THYA_KREY_ANNIVERSARY: HolidayInfo_Yearly(
+            ThyaKreyAnniversary.ThyaKreyAnniversary,
+            [(AUGUST, 19, 0, 0, 1),
+             (AUGUST, 19, 23, 59, 59),],
+            displayOnCalendar=True,
+        ),
+        ToontownGlobals.THYA_KREY_ANNIVERSARY_INVASION: HolidayInfo_Yearly(
+            HolidaySuitInvasionManagerAI.HolidaySuitInvasionManagerAI,
+            [(AUGUST, 19, 0, 0, 1),
+             (AUGUST, 19, 23, 59, 59),],
+            displayOnCalendar=False,
+        ),
         #To occur at the same time as april fools 2009
         ToontownGlobals.CRASHED_LEADERBOARD: HolidayInfo_Oncely(
         None,

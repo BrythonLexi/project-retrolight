@@ -212,6 +212,9 @@ class NewsManager(DistributedObject.DistributedObject):
                 self.setExpandedClosetsStart()
             elif holidayId == ToontownGlobals.KARTING_TICKETS_HOLIDAY:
                 self.setKartingTicketsHolidayStart()
+            elif holidayId == ToontownGlobals.THYA_KREY_ANNIVERSARY:
+                messenger.send('ThyaKreyAnniversaryStart')
+                base.localAvatar.setSystemMessage(0, TTLocalizer.ThyaKreyAnniversaryStart)
 
     def endHoliday(self, holidayId):
         if holidayId in self.holidayIdList:
@@ -314,6 +317,9 @@ class NewsManager(DistributedObject.DistributedObject):
             elif holidayId == ToontownGlobals.IDES_OF_MARCH:
                 if hasattr(base, 'localAvatar') and base.localAvatar and hasattr(base.localAvatar, 'chatMgr') and base.localAvatar.chatMgr:
                     base.localAvatar.chatMgr.chatInputSpeedChat.removeIdesOfMarchMenu()
+            elif holidayId == ToontownGlobals.THYA_KREY_ANNIVERSARY:
+                messenger.send('ThyaKreyAnniversaryStop')
+                base.localAvatar.setSystemMessage(0, TTLocalizer.ThyaKreyAnniversaryStop)
 
     def setHolidayIdList(self, holidayIdList):
 

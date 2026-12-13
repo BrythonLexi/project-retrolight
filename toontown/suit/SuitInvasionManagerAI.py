@@ -124,9 +124,11 @@ class SuitInvasionManagerAI:
         return self.totalNumCogs
 
     def startInvasion(self, cogType, totalNumCogs, skeleton=0):
-        if self.air.safeDistrict:
+        if self.air.safeDistrict and self.air.eventSafeDistrict:
             self.notify.info("startInvasion: attempted to start an invasion in a safe district, shutting that down!")
             return 0
+        if self.air.safeDistrict and not self.air.eventSafeDistrict:
+            self.notify.info("startInvasion: This is a Holiday Invasion so it's allowed past")
         if self.invading:
             self.notify.warning("startInvasion: already invading cogType: %s numCogsRemaining: %s" %
                                 (cogType, self.numCogsRemaining))

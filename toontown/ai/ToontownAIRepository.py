@@ -60,7 +60,7 @@ import os
 class ToontownAIRepository(ToontownInternalRepository):
     notify = DirectNotifyGlobal.directNotify.newCategory('ToontownAIRepository')
 
-    def __init__(self, baseChannel, serverId, districtName, safeDistrict = 0):
+    def __init__(self, baseChannel, serverId, districtName, safeDistrict = 0, eventSafeDistrict = 0):
         ToontownInternalRepository.__init__(self, baseChannel, serverId, dcSuffix='AI')
         self.districtName = districtName
 
@@ -68,6 +68,11 @@ class ToontownAIRepository(ToontownInternalRepository):
             self.safeDistrict = False
         else:
             self.safeDistrict = True
+
+        if eventSafeDistrict == 0:
+            self.eventSafeDistrict = False
+        else:
+            self.eventSafeDistrict = True
 
         self.doLiveUpdates = config.GetBool('want-live-updates', True)
         self.wantCogdominiums = config.GetBool('want-cogdominiums', False)
