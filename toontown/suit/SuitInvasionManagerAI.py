@@ -102,6 +102,9 @@ class SuitInvasionManagerAI:
         return Task.done
 
     def waitForNextInvasion(self):
+        if self.air.safeDistrict:
+            self.notify.info("invasionTask: Do not do an invasion, this is a safe district!")
+            return
         taskMgr.remove(self.taskName("cogInvasionMgr"))
         delay = self.computeInvasionDelay()
         self.notify.info("invasionTask: waiting %s seconds until next invasion" % delay)
@@ -121,6 +124,9 @@ class SuitInvasionManagerAI:
         return self.totalNumCogs
 
     def startInvasion(self, cogType, totalNumCogs, skeleton=0):
+        if self.air.safeDistrict:
+            self.notify.info("startInvasion: attempted to start an invasion in a safe district, shutting that down!")
+            return 0
         if self.invading:
             self.notify.warning("startInvasion: already invading cogType: %s numCogsRemaining: %s" %
                                 (cogType, self.numCogsRemaining))

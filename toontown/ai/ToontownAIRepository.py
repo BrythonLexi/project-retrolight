@@ -60,9 +60,15 @@ import os
 class ToontownAIRepository(ToontownInternalRepository):
     notify = DirectNotifyGlobal.directNotify.newCategory('ToontownAIRepository')
 
-    def __init__(self, baseChannel, serverId, districtName):
+    def __init__(self, baseChannel, serverId, districtName, safeDistrict = 0):
         ToontownInternalRepository.__init__(self, baseChannel, serverId, dcSuffix='AI')
         self.districtName = districtName
+
+        if safeDistrict == 0:
+            self.safeDistrict = False
+        else:
+            self.safeDistrict = True
+
         self.doLiveUpdates = config.GetBool('want-live-updates', True)
         self.wantCogdominiums = config.GetBool('want-cogdominiums', False)
         self.useAllMinigames = config.GetBool('want-all-minigames', True)
