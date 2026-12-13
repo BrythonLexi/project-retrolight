@@ -296,12 +296,12 @@ AvPropsNew = (('inventory_feather',
 AvPropStrings = TTLocalizer.BattleGlobalAvPropStrings
 AvPropStringsSingular = TTLocalizer.BattleGlobalAvPropStringsSingular
 AvPropStringsPlural = TTLocalizer.BattleGlobalAvPropStringsPlural
-AvPropAccuracy = ((70,
-  70,
-  70,
-  70,
-  70,
-  70,
+AvPropAccuracy = ((100,
+  100,
+  100,
+  100,
+  100,
+  100,
   100),
  (0,
   0,
