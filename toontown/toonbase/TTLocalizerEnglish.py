@@ -5497,7 +5497,8 @@ NumToColor = ['White',
  'Lavender',
  'Pink',
  'Plum',
- 'Black']
+ 'Black',
+ 'Dark Green']
 AnimalToSpecies = {'dog': 'Dog',
  'cat': 'Cat',
  'mouse': 'Mouse',
@@ -8780,7 +8781,8 @@ KartDNA_AccNames = {1000: 'Air Cleaner',
  7023: 'Lavender',
  7024: 'Pink',
  7025: 'Plum',
- 7026: 'Black'}
+ 7026: 'Black',
+ 7027: 'Dark Green'}
 RaceHoodSpeedway = 'Speedway'
 RaceHoodRural = 'Rural'
 RaceHoodUrban = 'Urban'
