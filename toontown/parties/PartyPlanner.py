@@ -324,7 +324,7 @@ class PartyPlanner(DirectFrame, FSM):
         animal = partyPlannerStyle.getAnimal()
         if animal == 'cat' or animal == 'pig':
             headScale = 0.4
-        elif animal == 'dog' or animal == 'bear':
+        elif animal == 'dog' or animal == 'bear' or animal == 'deer':
             headScale = 0.45
         elif animal == 'rabbit':
             headScale = 0.35

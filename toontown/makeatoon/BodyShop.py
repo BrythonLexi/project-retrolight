@@ -371,5 +371,8 @@ class BodyShop(StateData.StateData):
         elif species == 's':
             self.speciesFrame['text'] = TTLocalizer.AnimalToSpecies['pig']
             self.memberButton.hide()
+        elif species == 'a':
+            self.speciesFrame['text'] = TTLocalizer.AnimalToSpecies['deer']
+            self.memberButton.hide()
         if base.cr.isPaid():
             self.memberButton.hide()
