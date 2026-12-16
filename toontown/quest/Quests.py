@@ -18245,6 +18245,33 @@ class MaxHpReward(Reward):
     def getPosterString(self):
         return TTLocalizer.QuestsMaxHpRewardPoster % self.getAmount()
 
+class PinkSlipReward(Reward):
+    def __init__(self, id, reward):
+        Reward.__init__(self, id, reward)
+
+    def getAmount(self):
+        return self.reward[0]
+
+    def sendRewardAI(self, av):
+        av.addPinkSlips( self.getAmount() )
+
+    def countReward(self, qrc):
+        qrc.maxHp += self.getAmount()
+
+    def getString(self):
+        amt = self.getAmount()
+        if amt == 1:
+            return TTLocalizer.QuestsPinkSlipRewardSingular
+        else:
+            return TTLocalizer.QuestsPinkSlipRewardPlural % amt
+
+    def getPosterString(self):
+        amt = self.getAmount()
+        if amt == 1:
+            return TTLocalizer.QuestsPinkSlipPosterSingular
+        else:
+            return TTLocalizer.QuestsPinkSlipRewardPosterPlural % amt
+
 
 class MoneyReward(Reward):
     def __init__(self, id, reward):
@@ -19216,7 +19243,10 @@ RewardDict = {100: (MaxHpReward, 1),
  4213: (CogSuitPartReward, 'c', CogDisguiseGlobals.leftArmHand),
  4214: (CogSuitPartReward, 'c', CogDisguiseGlobals.rightArmUpper),
  4215: (CogSuitPartReward, 'c', CogDisguiseGlobals.rightArmLower),
- 4216: (CogSuitPartReward, 'c', CogDisguiseGlobals.rightArmHand)}
+ 4216: (CogSuitPartReward, 'c', CogDisguiseGlobals.rightArmHand),
+ 4300: (PinkSlipReward, 1),
+ 4301: (PinkSlipReward, 2),
+ 4302: (PinkSlipReward, 3)}
 
 def getNumTiers():
     return len(RequiredRewardTrackDict) - 1
@@ -19675,7 +19705,10 @@ OptionalRewardTrackDict = {TT_TIER: (),
                2968,
                2969,
                2970,
-               2971),
+               2971,
+               4300,
+               4301,
+               4302),
  ELDER_TIER: (1000,
               1000,
               610,
@@ -19697,7 +19730,10 @@ OptionalRewardTrackDict = {TT_TIER: (),
               2968,
               2969,
               2970,
-              2971)}
+              2971,
+              4300,
+              4301,
+              4302)}
 
 def isRewardOptional(tier, rewardId):
     return tier in OptionalRewardTrackDict and rewardId in OptionalRewardTrackDict[tier]

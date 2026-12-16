@@ -450,6 +450,10 @@ QuestsLargeBag = 'Large Bag'
 QuestsSmallBackpack = 'Small Backpack'
 QuestsMediumBackpack = 'Medium Backpack'
 QuestsLargeBackpack = 'Large Backpack'
+QuestsPinkSlipRewardSingular = 'You get 1 pink slip.'
+QuestsPinkSlipRewardPlural = 'You get %s pink slips.'
+QuestsPinkSlipRewardPosterSingular = 'Reward: 1 pink slip'
+QuestsPinkSlipRewardPosterPlural = 'Reward: %s pink slips'
 QuestsItemDict = {1: ['Pair of Glasses', 'Pairs of Glasses', 'a '],
  2: ['Key', 'Keys', 'a '],
  3: ['Blackboard', 'Blackboards', 'a '],
