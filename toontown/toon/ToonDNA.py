@@ -6,49 +6,35 @@ from direct.distributed.PyDatagram import PyDatagram
 from direct.distributed.PyDatagramIterator import PyDatagramIterator
 from otp.avatar import AvatarDNA
 notify = directNotify.newCategory('ToonDNA')
-toonSpeciesTypes = ['d',
- 'c',
- 'h',
- 'm',
- 'r',
- 'f',
- 'p',
- 'b',
- 's']
-toonHeadTypes = ['dls',
- 'dss',
- 'dsl',
- 'dll',
- 'cls',
- 'css',
- 'csl',
- 'cll',
- 'hls',
- 'hss',
- 'hsl',
- 'hll',
- 'mls',
- 'mss',
- 'rls',
- 'rss',
- 'rsl',
- 'rll',
- 'fls',
- 'fss',
- 'fsl',
- 'fll',
- 'pls',
- 'pss',
- 'psl',
- 'pll',
- 'bls',
- 'bss',
- 'bsl',
- 'bll',
- 'sls',
- 'sss',
- 'ssl',
- 'sll']
+
+# Warning!  DNA values are stored in the server database by indexing
+# into these arrays.  Do not reorder entries in this array, or add
+# things to the middle, or all toons already stored in the database
+# will get screwed up.
+
+toonSpeciesTypes = ['d',    # Dog
+                    'c',    # Cat
+                    'h',    # Horse
+                    'm',    # Mouse
+                    'r',    # Rabbit
+                    'f',    # Duck
+                    'p',    # Monkey
+                    'b',    # Bear
+                    's',    # Pig (swine)
+                    'a'     # Deer (antler)
+                    ]
+
+toonHeadTypes = [ "dls", "dss", "dsl", "dll",  # Dog
+                  "cls", "css", "csl", "cll",  # Cat
+                  "hls", "hss", "hsl", "hll",  # Horse
+                  "mls", "mss",                # Mouse
+                  "rls", "rss", "rsl", "rll",  # Rabbit
+                  "fls", "fss", "fsl", "fll",  # Duck (Fowl)
+                  "pls", "pss", "psl", "pll",  # Monkey (Primate)
+                  "bls", "bss", "bsl", "bll",  # Bear
+                  "sls", "sss", "ssl", "sll",  # Pig (swine)
+                  "als", "ass", "asl", "all",  # Deer (antler)
+                  ]
 
 def getHeadList(species):
     headList = []
@@ -91,80 +77,56 @@ def getSpeciesName(head):
         speciesName = 'bear'
     elif species == 's':
         speciesName = 'pig'
+    elif species == 'a':
+        speciesName = 'deer'
     return speciesName
 
 
-toonHeadAnimalIndices = [0,
- 4,
- 8,
- 12,
- 14,
- 18,
- 22,
- 26,
- 30]
-toonHeadAnimalIndicesTrial = [0,
- 4,
- 12,
- 14,
- 18,
- 30]
-allToonHeadAnimalIndices = [0,
- 1,
- 2,
- 3,
- 4,
- 5,
- 6,
- 7,
- 8,
- 9,
- 10,
- 11,
- 12,
- 13,
- 14,
- 15,
- 16,
- 17,
- 18,
- 19,
- 20,
- 21,
- 22,
- 23,
- 24,
- 25,
- 26,
- 27,
- 28,
- 29,
- 30,
- 31,
- 32,
- 33]
-allToonHeadAnimalIndicesTrial = [0,
- 1,
- 2,
- 3,
- 4,
- 5,
- 6,
- 7,
- 12,
- 13,
- 14,
- 15,
- 16,
- 17,
- 18,
- 19,
- 20,
- 21,
- 30,
- 31,
- 32,
- 33]
+# NOTE: if you change the toonHeadTypes, please change below to match!
+toonHeadAnimalIndices = [ 0, # start of dog heads
+                          4, # start of cat heads
+                          8, # start of horse heads
+                          12, # start of mouse heads
+                          14, # start of rabbit heads
+                          18, # start of duck heads
+                          22, # start of monkey heads
+                          26, # start of bear heads
+                          30, # start of pig heads
+                          34, # start of deer heads
+                          ]
+
+# free trialers cannot be monkeys, bears, or horses
+toonHeadAnimalIndicesTrial = [ 0, # start of dog heads
+                               4, # start of cat heads
+                               12, # start of mouse heads
+                               14, # start of rabbit heads
+                               18, # start of duck heads
+                               30, # start of pig heads
+                               34, # start of deer heads
+                               ]
+                               
+allToonHeadAnimalIndices = [ 0, 1, 2, 3,     # Dog
+                             4, 5, 6, 7,     # Cat
+                             8, 9, 10, 11,   # Horse
+                             12, 13,         # Mouse
+                             14, 15, 16, 17, # Rabbit
+                             18, 19, 20, 21, # Duck
+                             22, 23, 24, 25, # Monkey
+                             26, 27, 28, 29, # Bear
+                             30, 31, 32, 33, # Pig
+                             34, 35, 36, 37, # Deer
+                            ]
+                            
+# Free trialers cannot be monkeys, Bears, or Horses
+allToonHeadAnimalIndicesTrial = [ 0, 1, 2, 3,     # Dog
+                                  4, 5, 6, 7,     # Cat
+                                  12, 13,         # Mouse
+                                  14, 15, 16, 17, # Rabbit
+                                  18, 19, 20, 21, # Duck
+                                  30, 31, 32, 33, # Pig
+                                  31, 32, 33, 34, # Deer
+                                ]
+
 toonTorsoTypes = ['ss',
  'ms',
  'ls',
@@ -2741,6 +2703,8 @@ class ToonDNA(AvatarDNA.AvatarDNA):
             return 'bear'
         elif self.head[0] == 's':
             return 'pig'
+        elif self.head[0] == 'a':
+            return 'deer'
         else:
             notify.error('unknown headStyle: ', self.head[0])
 
