@@ -5077,7 +5077,7 @@ BattleGlobalAvPropStringsPlural = (('Feathers',
   'Safes',
   'Grand Pianos',
   'Oceanliners'))
-BattleGlobalAvTrackAccStrings = ('Medium',
+BattleGlobalAvTrackAccStrings = ('Perfect',
  'Perfect',
  'Low',
  'High',
